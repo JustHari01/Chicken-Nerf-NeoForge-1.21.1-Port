@@ -1,0 +1,18 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+group='dev.hariporter'
+version='1.1.1-alpha.1'
+java.toolchain.languageVersion=JavaLanguageVersion.of(21)
+neoForge { version='21.1.268' }
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.release=21 }
+tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps=false; reproducibleFileOrder=true }
+tasks.named('jar') { archiveFileName='chicken-nerf-neoforge-1.21.1-1.1.1-alpha.1.jar'; from('LICENSE'); from('NOTICE.txt') }
+tasks.register('checkChickenDecisions',JavaExec) {
+    group='verification'
+    dependsOn tasks.named('testClasses')
+    classpath=sourceSets.test.runtimeClasspath
+    mainClass='dev.hariporter.chickenerf.ChickenRulesCheck'
+}
+tasks.named('check') { dependsOn tasks.named('checkChickenDecisions') }

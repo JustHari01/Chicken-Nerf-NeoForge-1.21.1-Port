@@ -1,0 +1,8 @@
+{
+  "required":true,
+  "minVersion":"0.8",
+  "package":"dev.hariporter.chickenerf.mixin",
+  "compatibilityLevel":"JAVA_21",
+  "mixins":["ChickenTimerMixin","AnimalBreedingMixin","ThrownEggHatchingMixin"],
+  "injectors":{"defaultRequire":1}
+}

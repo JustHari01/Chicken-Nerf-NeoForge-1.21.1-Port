@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="chicken_nerf"
+version="1.1.1-alpha.1"
+displayName="Chicken Nerf (Unofficial NeoForge Port)"
+authors="Will (supersaiyansubtlety), Hari_Porter (unofficial NeoForge adaptation)"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/chicken-nerf"
+description="Unofficial, AI-assisted NeoForge adaptation. Free eggs from the passive timer are replaced with intentional breeding, and vanilla thrown eggs have configurable hatching."
+[[mixins]]
+config="chicken-nerf-neoforge.mixins.json"
+[[dependencies.chicken_nerf]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.chicken_nerf]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
